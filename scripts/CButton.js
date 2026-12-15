@@ -1,11 +1,11 @@
-import { addMoney, getMPC, update } from "./Economics.js";
-const clickButton = document.querySelector("#cbutton");
+import { addToMoney, getMPC, update } from "./Economics.js";
+
+const clickButton = document.querySelector("#clickButton");
 
 function onButtonClick()
 {
     let moneyPerClick = getMPC();
-    addMoney(moneyPerClick);
-    update();
+    addToMoney(moneyPerClick);
 }
 
 clickButton.addEventListener("click", () => {
