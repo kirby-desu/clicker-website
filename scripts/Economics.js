@@ -1,13 +1,13 @@
 const coinsDocument = document.querySelector("#coins");
-const upgradeCostDocument = document.querySelector("#cupgrade");
+const upgradeCostDocument = document.querySelector("#costUpgrade");
 
 let money = 0;
 let moneyPerClick = 1;
 
 let upgradeCost = 50;
-const upgradeModifier = 2; /* To MPC, true */
+const upgradeModifier = 2;
 
-const costModifier = 75; /* To upgradeCost, false */
+const costModifier = 75;
 
 export function update() {
     if (coinsDocument != null && upgradeCostDocument != null)
@@ -17,7 +17,7 @@ export function update() {
     }
     else
     {
-        console.error('Somebody is null! Script: "Economics.js"');
+        console.error("Somebody is null! Script: \"Economics.js\"");
     }
 }
 
@@ -27,23 +27,26 @@ export function getMoney() {
 export function getMPC() {
     return moneyPerClick;
 }
-export function getModifier(value /* must be boolean! */) {
-    if (value)
-    {
+export function getModifier(value /* must be string! */) {
+    if (value === "upgrade" || value == 1) {
         return upgradeModifier;
     }
-    else if (!value)
+    else if (value === "cost" || value == 2)
     {
         return costModifier;
     }
     else
     {
-        console.error('`value` isn\'t a boolean! Script: "Economics.js"');
-        return null;
+        console.error("Something went wrong! Script: \"Economics.js\"");
+        return NaN;
     }
 }
+export function getUpgradeCost()
+{
+    return upgradeCost;
+}
 
-export function addMoney(value) {
+export function addToMoney(value) {
     if (value > 0)
     {
         money += value;
@@ -56,8 +59,10 @@ export function addMoney(value) {
     {
         console.error("`value` isn't a number(maybe). Script: \"Economics.js\"")
     }
+
+    update();
 }
-export function reduceMoney(value) {
+export function reduceFromMoney(value) {
     if (value < 0)
     {
         addMoney(value);
@@ -77,4 +82,25 @@ export function reduceMoney(value) {
     {
         console.error('`value` isn\'t a number(maybe). Script: "Economics.js"');
     }
+    update();
+}
+export function addToMPC(value)
+{
+    if (isFinite(value))
+    {
+        moneyPerClick += value;
+    }
+    else
+    {
+        console.log("`value` isn\'t finite! Script: \"Economics.js\"");
+        return NaN;
+    }
+}
+export function addToUpgradeCost(value)
+{
+    if (isFinite(value))
+    {
+        upgradeCost += value;
+    }
+    update();
 }
